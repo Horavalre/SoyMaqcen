@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soy MAQCEN</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #FFC800;
+    --yellow-dark: #E6B400;
+    --yellow-light: #FFF3CC;
+    --black: #1A1A1A;
+    --gray: #F5F5F5;
+    --gray-mid: #E8E8E8;
+    --white: #FFFFFF;
+    --text: #222222;
+    --text-muted: #666666;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Nunito', sans-serif; background: var(--gray); color: var(--text); }
+
+  /* NAV */
+  nav {
+    background: var(--yellow);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; letter-spacing: 2px; color: var(--black);
+    cursor: pointer; user-select: none;
+  }
+  .nav-links { display: flex; gap: 0.25rem; }
+  .nav-links button {
+    background: none; border: none; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-size: 0.9rem; font-weight: 700;
+    color: var(--black); padding: 0.45rem 0.9rem; border-radius: var(--radius-sm);
+    transition: background 0.18s;
+  }
+  .nav-links button:hover { background: rgba(0,0,0,0.1); }
+  .nav-links button.active { background: var(--black); color: var(--yellow); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--black); border-radius: 2px; transition: 0.3s; }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero {
+    background: var(--yellow);
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    clip-path: ellipse(100% 88% at 50% 12%);
+    padding-bottom: 5rem;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem; letter-spacing: 3px; color: var(--black); margin-bottom: 1rem;
+  }
+  .hero p { font-size: 1.1rem; max-width: 600px; margin: 0 auto 2rem; color: var(--black); line-height: 1.7; }
+  .hero-mascot { font-size: 6rem; margin-bottom: 1rem; display: block; }
+
+  /* CARDS GRID */
+  .section { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem; }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem; letter-spacing: 2px; color: var(--black); margin-bottom: 0.4rem;
+  }
+  .section-sub { color: var(--text-muted); font-size: 1rem; margin-bottom: 2rem; }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+
+  .card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 1.75rem 1.5rem; cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); border-color: var(--yellow); }
+  .card-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .card h3 { font-size: 1.15rem; font-weight: 800; color: var(--black); margin-bottom: 0.5rem; }
+  .card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+  .card-arrow {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--yellow); color: var(--black);
+    font-size: 1.1rem; font-weight: 900; margin-top: 1rem;
+    transition: transform 0.2s;
+  }
+  .card:hover .card-arrow { transform: translateX(4px); }
+
+  /* CONTENT PAGE */
+  .content-header {
+    background: var(--yellow); padding: 2rem 2rem 2.5rem;
+  }
+  .content-header .back-btn {
+    background: none; border: none; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 1rem;
+    color: var(--black); padding: 0.4rem 0; display: flex; align-items: center; gap: 0.4rem;
+    margin-bottom: 0.75rem;
+  }
+  .content-header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem; letter-spacing: 2px; color: var(--black);
+  }
+  .content-body { max-width: 860px; margin: 0 auto; padding: 2.5rem 2rem; }
+  .content-img {
+    width: 100%; border-radius: var(--radius); object-fit: cover;
+    margin-bottom: 2rem; max-height: 320px;
+  }
+  .content-img-placeholder {
+    width: 100%; height: 240px; border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--yellow-light) 0%, var(--yellow) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; margin-bottom: 2rem;
+  }
+  .content-lead { font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem; color: var(--text); }
+  .content-section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem; letter-spacing: 1.5px; color: var(--black);
+    margin: 2rem 0 1rem; border-left: 4px solid var(--yellow); padding-left: 0.75rem;
+  }
+  .bullet-list { list-style: none; padding: 0; margin-bottom: 1.5rem; }
+  .bullet-list li {
+    padding: 0.75rem 0 0.75rem 1.5rem; position: relative;
+    border-bottom: 1px solid var(--gray-mid); font-size: 0.95rem; line-height: 1.7;
+  }
+  .bullet-list li::before {
+    content: ''; position: absolute; left: 0; top: 1.1rem;
+    width: 8px; height: 8px; background: var(--yellow); border-radius: 50%;
+  }
+  .bullet-list li:last-child { border-bottom: none; }
+  .bullet-list li strong { color: var(--black); font-weight: 800; }
+
+  /* SUB CARDS (menu buttons) */
+  .sub-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .sub-card {
+    background: var(--yellow); border-radius: var(--radius);
+    padding: 1.25rem 1.5rem; text-align: center; cursor: pointer;
+    font-weight: 800; font-size: 1rem; color: var(--black);
+    border: 2px solid var(--yellow);
+    transition: background 0.18s, transform 0.18s;
+  }
+  .sub-card:hover { background: var(--yellow-dark); transform: translateY(-2px); }
+
+  /* ORG CARDS */
+  .org-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+  .org-card {
+    background: var(--white); border-radius: var(--radius); padding: 1.75rem 1.5rem;
+    cursor: pointer; border: 2px solid var(--gray-mid);
+    transition: border-color 0.2s, transform 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .org-card:hover { border-color: var(--yellow); transform: translateY(-3px); }
+  .org-badge {
+    display: inline-block; background: var(--yellow-light); color: var(--black);
+    font-size: 0.75rem; font-weight: 800; padding: 3px 10px; border-radius: 20px;
+    margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .org-card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 0.4rem; }
+  .org-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ORG DETAIL */
+  .org-detail-section { margin-bottom: 1.75rem; }
+  .org-detail-section h4 {
+    font-size: 1rem; font-weight: 800; color: var(--black);
+    margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .org-detail-section p { font-size: 0.95rem; line-height: 1.75; color: var(--text); }
+  .objetivo-box {
+    background: var(--yellow-light); border-left: 4px solid var(--yellow);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 1rem 1.25rem; margin-top: 1.5rem;
+  }
+  .objetivo-box h4 { font-weight: 800; margin-bottom: 0.4rem; color: var(--black); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .objetivo-box p { font-size: 0.95rem; line-height: 1.7; }
+
+  /* MEAL DAYS */
+  .days-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .day-card {
+    background: var(--white); border-radius: var(--radius-sm); padding: 1.25rem;
+    border-left: 4px solid var(--yellow); box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  }
+  .day-card h4 { font-weight: 800; font-size: 1rem; margin-bottom: 0.4rem; color: var(--black); }
+  .day-card p { font-size: 0.88rem; line-height: 1.65; color: var(--text-muted); }
+
+  /* EXERCISE */
+  .exercise-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin: 1.5rem 0; }
+  .exercise-card {
+    background: var(--white); border-radius: var(--radius); padding: 1.5rem;
+    border: 2px solid var(--gray-mid); transition: border-color 0.2s;
+  }
+  .exercise-card:hover { border-color: var(--yellow); }
+  .exercise-icon { font-size: 2.5rem; margin-bottom: 0.75rem; display: block; }
+  .exercise-card h4 { font-weight: 800; font-size: 1rem; margin-bottom: 0.35rem; color: var(--black); }
+  .exercise-card .exercise-meta { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem; display: flex; gap: 0.75rem; }
+  .exercise-tag {
+    background: var(--yellow-light); color: var(--black);
+    font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 12px;
+  }
+  .exercise-card p { font-size: 0.88rem; line-height: 1.65; color: var(--text-muted); }
+  .steps-list { list-style: none; padding: 0; margin-top: 0.75rem; }
+  .steps-list li {
+    display: flex; gap: 0.6rem; align-items: flex-start;
+    font-size: 0.85rem; line-height: 1.5; margin-bottom: 0.4rem; color: var(--text);
+  }
+  .step-num {
+    min-width: 20px; height: 20px; background: var(--yellow); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 800; color: var(--black); flex-shrink: 0; margin-top: 1px;
+  }
+
+  /* TIPS */
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  .tip-card {
+    background: var(--white); border-radius: var(--radius-sm); padding: 1.25rem;
+    border-top: 3px solid var(--yellow); box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  }
+  .tip-icon { font-size: 1.8rem; margin-bottom: 0.5rem; display: block; }
+  .tip-card h4 { font-weight: 800; font-size: 0.95rem; margin-bottom: 0.35rem; color: var(--black); }
+  .tip-card p { font-size: 0.85rem; line-height: 1.6; color: var(--text-muted); }
+
+  /* AHORROS */
+  .savings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  .saving-tip {
+    background: var(--white); border-radius: var(--radius-sm); padding: 1.25rem 1.25rem 1.25rem 1rem;
+    border-left: 4px solid var(--yellow); box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  }
+  .saving-tip h4 { font-weight: 800; font-size: 0.95rem; margin-bottom: 0.35rem; color: var(--black); }
+  .saving-tip p { font-size: 0.85rem; line-height: 1.6; color: var(--text-muted); }
+
+  /* FOOTER */
+  footer {
+    background: var(--black); color: #ccc;
+    text-align: center; padding: 2rem;
+    font-size: 0.85rem; line-height: 1.8;
+    margin-top: 4rem;
+  }
+  footer strong { color: var(--yellow); }
+
+  /* TÉRMINOS */
+  .terms-section { margin-bottom: 1.25rem; }
+  .terms-section h4 { font-weight: 800; color: var(--black); margin-bottom: 0.35rem; }
+  .terms-section p { font-size: 0.92rem; line-height: 1.75; color: var(--text); }
+  .terms-accept {
+    display: block; width: 100%; background: var(--yellow);
+    border: none; cursor: pointer; font-family: 'Nunito', sans-serif;
+    font-weight: 800; font-size: 1rem; color: var(--black);
+    padding: 1rem; border-radius: var(--radius); margin-top: 2rem;
+    transition: background 0.18s;
+  }
+  .terms-accept:hover { background: var(--yellow-dark); }
+
+  /* SECTION DIVIDER */
+  .divider { border: none; border-top: 2px solid var(--gray-mid); margin: 2rem 0; }
+
+  /* INDIRECT ORG LABEL */
+  .indirect-label {
+    font-size: 0.85rem; font-weight: 700; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 1px; margin: 2rem 0 0.75rem;
+    padding-bottom: 0.4rem; border-bottom: 2px solid var(--yellow);
+    display: inline-block;
+  }
+
+  @media (max-width: 700px) {
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--yellow); padding: 1rem; gap: 0.5rem; }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    .hero h1 { font-size: 2.5rem; }
+    .hero { clip-path: ellipse(100% 92% at 50% 10%); }
+    .nav-inner { position: relative; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('inicio')">SOY MAQCEN</div>
+    <div class="nav-links" id="navLinks">
+      <button onclick="showPage('inicio')" class="active" id="nav-inicio">Inicio</button>
+      <button onclick="showPage('ahorros')" id="nav-ahorros">Ahorros</button>
+      <button onclick="showPage('bienestar')" id="nav-bienestar">Bienestar Emocional</button>
+      <button onclick="showPage('nutricion')" id="nav-nutricion">Nutrición</button>
+      <button onclick="showPage('salud')" id="nav-salud">Salud Física</button>
+      <button onclick="showPage('comunidad')" id="nav-comunidad">Comunidad</button>
+      <button onclick="showPage('terminos')" id="nav-terminos">Términos</button>
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ======== INICIO ======== -->
+<div class="page active" id="page-inicio">
+  <div class="hero">
+    <span class="hero-mascot">🏗️</span>
+    <h1>¡Bienvenidos a Soy MAQCEN!</h1>
+    <p>Una plataforma dedicada a proporcionarte información y recursos valiosos para cuidar de tu salud y bienestar. Aquí encontrarás consejos de nutrición, ejercicios, manejo del estrés, salud mental y mucho más.</p>
+  </div>
+  <div class="section">
+    <p class="section-title">¿Qué quieres explorar?</p>
+    <p class="section-sub">Selecciona una categoría para comenzar</p>
+    <div class="cards-grid">
+      <div class="card" onclick="showPage('ahorros')">
+        <span class="card-icon">💰</span>
+        <h3>Ahorros</h3>
+        <p>Gestiona mejor tus finanzas personales con tips prácticos para ahorrar, invertir y construir un futuro sólido.</p>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="card" onclick="showPage('bienestar')">
+        <span class="card-icon">🧠</span>
+        <h3>Bienestar Emocional</h3>
+        <p>Cuida tu salud mental con técnicas de meditación, manejo del estrés y hábitos para una vida equilibrada.</p>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="card" onclick="showPage('nutricion')">
+        <span class="card-icon">🥦</span>
+        <h3>Nutrición</h3>
+        <p>Descubre planes de alimentación balanceada con desayunos, comidas y cenas fáciles de preparar en casa.</p>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="card" onclick="showPage('salud')">
+        <span class="card-icon">💪</span>
+        <h3>Salud Física</h3>
+        <p>Rutinas de ejercicio para hacer en casa, tips de actividad física y beneficios de mantenerte activo cada día.</p>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="card" onclick="showPage('comunidad')">
+        <span class="card-icon">🤝</span>
+        <h3>Comunidad</h3>
+        <p>Conoce las organizaciones que MAQCEN apoya y cómo el voluntariado transforma vidas y comunidades.</p>
+        <div class="card-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== AHORROS ======== -->
+<div class="page" id="page-ahorros">
+  <div class="content-header">
+    <button class="back-btn" onclick="showPage('inicio')">← Inicio</button>
+    <h1>💰 Ahorros</h1>
+  </div>
+  <div class="content-body">
+    <div class="content-img-placeholder">💰</div>
+    <p class="content-lead">Las finanzas personales se refieren a la gestión y administración del dinero que una persona posee. No se trata únicamente de cuánto dinero tenemos, sino de cómo lo manejamos y cuidamos para asegurar nuestra estabilidad y bienestar financiero a largo plazo. Una buena gestión financiera incluye planificar, ahorrar, invertir y gastar de manera consciente y controlada.</p>
+
+    <div class="content-section-title">Importancia del ahorro como primer paso</div>
+    <p style="font-size:0.95rem;line-height:1.8;margin-bottom:1.5rem;">El ahorro es un componente crucial en la gestión financiera. Ahorrar significa reservar una parte de nuestros ingresos para el futuro, lo cual proporciona una red de seguridad ante imprevistos y nos permite alcanzar metas a largo plazo, como el enganche de una casa, pagar la educación o disfrutar de una jubilación cómoda.</p>
+
+    <div class="content-section-title">Tips de Ahorro</div>
+    <div class="savings-grid">
+      <div class="saving-tip">
+        <h4>📋 Crear un presupuesto</h4>
+        <p>Anota todos tus ingresos y gastos mensuales. Identifica áreas donde puedes reducir costos y determina cuánto puedes ahorrar cada mes.</p>
+      </div>
+      <div class="saving-tip">
+        <h4>🎯 Establecer metas de ahorro</h4>
+        <p>Define objetivos claros y alcanzables, tanto a corto como a largo plazo: fondo de emergencia, vacaciones, educación de tus hijos.</p>
+      </div>
+      <div class="saving-tip">
+        <h4>🔄 Automatizar el ahorro</h4>
+        <p>Configura transferencias automáticas a tu cuenta de ahorros. El dinero se aparta automáticamente antes de que tengas la tentación de gastarlo.</p>
+      </div>
+      <div class="saving-tip">
+        <h4>✂️ Reducir gastos no esenciales</h4>
+        <p>Identifica suscripciones, comidas fuera de casa o compras impulsivas. Opta por alternativas más económicas como cocinar en casa.</p>
+      </div>
+      <div class="saving-tip">
+        <h4>🏷️ Buscar ofertas y descuentos</h4>
+        <p>Aprovecha promociones, rebajas y cupones. Considera artículos de segunda mano o tiendas de descuento.</p>
+      </div>
+      <div class="saving-tip">
+        <h4>📦 Sistema de sobres</h4>
+        <p>Divide tu dinero en diferentes sobres destinados a distintas categorías de gastos para controlar mejor cuánto gastas en cada área.</p>
+      </div>
+      <div class="saving-tip">
+        <h4>🛡️ Construir fondo de emergencia</h4>
+        <p>Prioriza un fondo que cubra entre tres y seis meses de gastos esenciales. Te protegerá ante situaciones imprevistas.</p>
+      </div>
+      <div class="saving-tip">
+        <h4>🚫 Evitar deudas innecesarias</h4>
+        <p>Evita endeudarte para cosas no esenciales. Si ya tienes deudas, establece un plan para pagarlas lo más pronto posible.</p>
+      </div>
+      <div class="saving-tip">
+        <h4>📚 Educarse financieramente</h4>
+        <p>Aprende sobre finanzas personales a través de libros o cursos en línea. Cuanto más sepas, mejor podrás manejar tu dinero.</p>
+      </div>
+    </div>
+
+    <p style="margin-top:1.5rem;font-size:0.95rem;line-height:1.8;background:var(--yellow-light);padding:1.25rem;border-radius:var(--radius-sm);">Adoptar hábitos de ahorro y gestionar bien las finanzas no solo proporciona seguridad financiera, sino que también reduce el estrés relacionado con el dinero y mejora el bienestar general. Con un enfoque disciplinado y estrategias adecuadas, es posible mejorar la situación financiera y construir un futuro más sólido y seguro.</p>
+  </div>
+</div>
+
+<!-- ======== BIENESTAR EMOCIONAL ======== -->
+<div class="page" id="page-bienestar">
+  <div class="content-header">
+    <button class="back-btn" onclick="showPage('inicio')">← Inicio</button>
+    <h1>🧠 Bienestar Emocional</h1>
+  </div>
+  <div class="content-body">
+    <div class="content-img-placeholder">🧘</div>
+    <p class="content-lead">El bienestar emocional es la capacidad de gestionar nuestras emociones, mantener relaciones saludables y hacer frente a los desafíos de la vida cotidiana. Cuidar nuestra salud mental es tan importante como cuidar nuestra salud física.</p>
+
+    <div class="content-section-title">Tips para la Salud Mental</div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <span class="tip-icon">💬</span>
+        <h4>Habla de lo que sientes</h4>
+        <p>Expresar tus emociones con personas de confianza reduce la carga emocional. No guardes todo para ti solo.</p>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">😴</span>
+        <h4>Duerme bien</h4>
+        <p>El sueño reparador es fundamental para la salud mental. Procura dormir entre 7 y 9 horas por noche con horarios regulares.</p>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">📵</span>
+        <h4>Desconéctate del teléfono</h4>
+        <p>Establece periodos sin pantallas, especialmente antes de dormir. Las redes sociales pueden aumentar el estrés y la ansiedad.</p>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🌿</span>
+        <h4>Tiempo en la naturaleza</h4>
+        <p>Salir a caminar, estar en el parque o simplemente respirar aire fresco reduce el cortisol y mejora el estado de ánimo.</p>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🎨</span>
+        <h4>Actividades que te gusten</h4>
+        <p>Dedica tiempo a hobbies o actividades creativas. Hacer lo que disfrutas recarga tu energía emocional.</p>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🙏</span>
+        <h4>Practica la gratitud</h4>
+        <p>Anota cada día tres cosas por las que estás agradecido. Este hábito sencillo transforma la perspectiva y eleva el bienestar.</p>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🚶</span>
+        <h4>Mantente activo</h4>
+        <p>El ejercicio libera endorfinas que mejoran el estado de ánimo. Incluso una caminata de 20 minutos marca la diferencia.</p>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">👨‍⚕️</span>
+        <h4>Busca ayuda profesional</h4>
+        <p>Si el estrés o la tristeza son persistentes, consulta con un psicólogo o médico. El Seguro Social cuenta con orientación médica al 800 222 2668.</p>
+      </div>
+    </div>
+
+    <div class="content-section-title">Técnicas de Meditación</div>
+    <p style="font-size:0.95rem;line-height:1.8;margin-bottom:1.5rem;">Si crees estar pasando por algún tema emocional y/o psicológico, te recomendamos acudir a tu clínica médica y solicitar apoyo psicológico o psiquiátrico. Estas técnicas son recomendaciones generales y deberás consultar con tu médico para asegurar su correcta aplicación.</p>
+
+    <div class="exercise-grid">
+      <div class="exercise-card">
+        <span class="exercise-icon">🌬️</span>
+        <h4>Respiración 4-7-8</h4>
+        <div class="exercise-meta"><span class="exercise-tag">5 min</span><span class="exercise-tag">Principiante</span></div>
+        <p>Técnica de respiración profunda que activa el sistema nervioso parasimpático y reduce el estrés en minutos.</p>
+        <ul class="steps-list">
+          <li><span class="step-num">1</span>Inhala por la nariz contando 4 segundos.</li>
+          <li><span class="step-num">2</span>Retén el aire contando 7 segundos.</li>
+          <li><span class="step-num">3</span>Exhala lentamente por la boca contando 8 segundos.</li>
+          <li><span class="step-num">4</span>Repite el ciclo 4 veces.</li>
+        </ul>
+      </div>
+      <div class="exercise-card">
+        <span class="exercise-icon">🧘</span>
+        <h4>Meditación de atención plena</h4>
+        <div class="exercise-meta"><span class="exercise-tag">10 min</span><span class="exercise-tag">Principiante</span></div>
+        <p>Enfoca tu atención en el momento presente sin juzgar tus pensamientos. Ideal para reducir la ansiedad y el estrés.</p>
+        <ul class="steps-list">
+          <li><span class="step-num">1</span>Siéntate en posición cómoda, espalda recta.</li>
+          <li><span class="step-num">2</span>Cierra los ojos y enfócate en tu respiración.</li>
+          <li><span class="step-num">3</span>Cuando tu mente divague, vuelve suavemente al aliento.</li>
+          <li><span class="step-num">4</span>Mantén la práctica 10 minutos diarios.</li>
+        </ul>
+      </div>
+      <div class="exercise-card">
+        <span class="exercise-icon">🌊</span>
+        <h4>Relajación muscular progresiva</h4>
+        <div class="exercise-meta"><span class="exercise-tag">15 min</span><span class="exercise-tag">Intermedio</span></div>
+        <p>Contrae y relaja grupos musculares de forma progresiva para liberar la tensión física acumulada.</p>
+        <ul class="steps-list">
+          <li><span class="step-num">1</span>Recuéstate o siéntate cómodamente.</li>
+          <li><span class="step-num">2</span>Empieza por los pies: tensiona 5 seg, luego suelta.</li>
+          <li><span class="step-num">3</span>Sube progresivamente: piernas, abdomen, brazos, cuello.</li>
+          <li><span class="step-num">4</span>Finaliza con respiraciones profundas.</li>
+        </ul>
+      </div>
+      <div class="exercise-card">
+        <span class="exercise-icon">📓</span>
+        <h4>Journaling o diario emocional</h4>
+        <div class="exercise-meta"><span class="exercise-tag">10 min</span><span class="exercise-tag">Todos los niveles</span></div>
+        <p>Escribir tus pensamientos y emociones ayuda a procesarlos y a encontrar claridad mental.</p>
+        <ul class="steps-list">
+          <li><span class="step-num">1</span>Elige un momento tranquilo del día (mañana o noche).</li>
+          <li><span class="step-num">2</span>Escribe libremente cómo te sientes sin censurarte.</li>
+          <li><span class="step-num">3</span>Anota también 3 cosas positivas del día.</li>
+          <li><span class="step-num">4</span>Revisa tus entradas para identificar patrones.</li>
+        </ul>
+      </div>
+      <div class="exercise-card">
+        <span class="exercise-icon">🎧</span>
+        <h4>Meditación guiada con audio</h4>
+        <div class="exercise-meta"><span class="exercise-tag">10–20 min</span><span class="exercise-tag">Principiante</span></div>
+        <p>Sigue una voz guía que te lleva a través de visualizaciones o técnicas de relajación. Ideal para quienes empiezan.</p>
+        <ul class="steps-list">
+          <li><span class="step-num">1</span>Busca en YouTube: "meditación guiada para el estrés".</li>
+          <li><span class="step-num">2</span>Usa audífonos en un lugar tranquilo.</li>
+          <li><span class="step-num">3</span>Sigue las instrucciones sin presionarte.</li>
+          <li><span class="step-num">4</span>Practica al menos 3 veces por semana.</li>
+        </ul>
+      </div>
+      <div class="exercise-card">
+        <span class="exercise-icon">☀️</span>
+        <h4>Rutina matutina de 5 minutos</h4>
+        <div class="exercise-meta"><span class="exercise-tag">5 min</span><span class="exercise-tag">Todos los niveles</span></div>
+        <p>Comenzar el día con intención positiva establece el tono emocional para las horas siguientes.</p>
+        <ul class="steps-list">
+          <li><span class="step-num">1</span>Al despertar, respira profundo 3 veces antes de levantarte.</li>
+          <li><span class="step-num">2</span>Piensa en una intención o meta para el día.</li>
+          <li><span class="step-num">3</span>Anota una cosa por la que estás agradecido.</li>
+          <li><span class="step-num">4</span>Estira el cuerpo suavemente durante 2 minutos.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== NUTRICIÓN ======== -->
+<div class="page" id="page-nutricion">
+  <div class="content-header">
+    <button class="back-btn" onclick="showPage('inicio')">← Inicio</button>
+    <h1>🥦 Nutrición</h1>
+  </div>
+  <div class="content-body">
+    <div class="content-img-placeholder">🥗</div>
+    <p class="content-lead">Una alimentación balanceada y sana es fundamental para mantener una buena salud física y mental. Los alimentos que consumimos tienen un impacto directo en nuestros niveles de energía, estado de ánimo y calidad de vida.</p>
+
+    <div class="content-section-title">Beneficios de una dieta balanceada</div>
+    <ul class="bullet-list">
+      <li><strong>Mejora de la salud física:</strong> Una dieta equilibrada, rica en frutas, verduras, granos enteros, proteínas magras y grasas saludables, proporciona los nutrientes esenciales que el cuerpo necesita para funcionar correctamente.</li>
+      <li><strong>Regulación del estado de ánimo:</strong> La relación entre la alimentación y la salud mental es significativa. Una dieta saludable puede ayudar a reducir los síntomas de depresión y ansiedad.</li>
+      <li><strong>Mejora de la salud digestiva:</strong> Los alimentos ricos en fibra como frutas, verduras, legumbres y granos enteros, promueven una digestión saludable.</li>
+      <li><strong>Mayor energía y productividad:</strong> Una dieta equilibrada asegura que el cuerpo reciba una cantidad adecuada de nutrientes para niveles de energía más estables.</li>
+      <li><strong>Protección contra el deterioro cognitivo:</strong> Nutrientes como las vitaminas D, C y E, y los ácidos grasos omega-3 presentes en una dieta equilibrada protegen contra enfermedades neurodegenerativas.</li>
+      <li><strong>Mantenimiento de un peso saludable:</strong> Una dieta balanceada ayuda a mantener un peso adecuado, esencial para la salud general.</li>
+    </ul>
+
+    <div class="content-section-title">Plan de 10 días de alimentación balanceada</div>
+    <div class="sub-cards" style="margin-bottom:2rem;">
+      <div class="sub-card" onclick="showPage('desayunos')">🌅 Desayunos</div>
+      <div class="sub-card" onclick="showPage('comidas')">☀️ Comidas</div>
+      <div class="sub-card" onclick="showPage('cenas')">🌙 Cenas</div>
+    </div>
+
+    <div class="content-section-title">Consejos adicionales de nutrición</div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <span class="tip-icon">💧</span>
+        <h4>Hidratación</h4>
+        <p>Bebe al menos 8 vasos de agua al día. El agua es esencial para todas las funciones corporales y ayuda a controlar el apetito.</p>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🕐</span>
+        <h4>Horarios regulares</h4>
+        <p>Come a horas establecidas para regular el metabolismo. Evita saltarte comidas, especialmente el desayuno.</p>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🍽️</span>
+        <h4>Porciones conscientes</h4>
+        <p>Come despacio y en porciones adecuadas. Escucha las señales de saciedad de tu cuerpo antes de servir más.</p>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🛒</span>
+        <h4>Planea tus compras</h4>
+        <p>Haz una lista de alimentos saludables antes de ir al súper. Comprar con hambre lleva a decisiones poco saludables.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== DESAYUNOS ======== -->
+<div class="page" id="page-desayunos">
+  <div class="content-header">
+    <button class="back-btn" onclick="showPage('nutricion')">← Nutrición</button>
+    <h1>🌅 Desayunos</h1>
+  </div>
+  <div class="content-body">
+    <p class="content-lead">10 opciones de desayunos en casa — nutritivos, accesibles y fáciles de preparar con ingredientes que tienes a mano.</p>
+    <div class="days-grid">
+      <div class="day-card"><h4>Día 1</h4><p>Huevo revuelto con ejotes cocidos, acompañado de tortilla de maíz, leche, fruta de temporada y té o café sin endulzar.</p></div>
+      <div class="day-card"><h4>Día 2</h4><p>Tostadas de maíz con rajas poblanas y requesón, acompañadas de yogurt natural, fruta de temporada y té o café sin endulzar.</p></div>
+      <div class="day-card"><h4>Día 3</h4><p>Hojuelas de avena con leche, fruta de temporada, vainilla y canela. Acompañado de té o café sin endulzar.</p></div>
+      <div class="day-card"><h4>Día 4</h4><p>Totopos de maíz con salsa roja o verde y pollo desmenuzado. Acompañados de espinacas, yogurt, fruta de temporada y té o café sin endulzar.</p></div>
+      <div class="day-card"><h4>Día 5</h4><p>Nopal asado con jamón o queso y salsa. Acompañado de frijoles de la olla, leche y fruta de temporada.</p></div>
+      <div class="day-card"><h4>Día 6</h4><p>Pan de caja integral con guacamole y huevo cocido. Acompañado de espinacas y jitomate, leche, fruta de temporada y té o café sin endulzar.</p></div>
+      <div class="day-card"><h4>Día 7</h4><p>Tostadas de maíz con frijoles de la olla, nopales y salsa al gusto. Acompañadas de aguacate, yogurt natural, fruta de temporada y té o café sin endulzar.</p></div>
+      <div class="day-card"><h4>Día 8</h4><p>Huevo revuelto con jitomate, cebolla y chile. Acompañado de tortilla de maíz, leche, fruta de temporada y té o café sin endulzar.</p></div>
+      <div class="day-card"><h4>Día 9</h4><p>Frijoles de la olla en tortilla de harina con salsa. Acompañado de ensalada (lechuga, jitomate y pepino), leche, fruta de temporada y té o café sin endulzar.</p></div>
+      <div class="day-card"><h4>Día 10</h4><p>Queso panela en cubos con salsa verde y acelgas. Acompañado de tortilla de maíz, leche, fruta de temporada y té o café sin endulzar.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== COMIDAS ======== -->
+<div class="page" id="page-comidas">
+  <div class="content-header">
+    <button class="back-btn" onclick="showPage('nutricion')">← Nutrición</button>
+    <h1>☀️ Comidas</h1>
+  </div>
+  <div class="content-body">
+    <p class="content-lead">10 opciones de comidas en casa — platillos completos y nutritivos para el almuerzo principal del día.</p>
+    <div class="days-grid">
+      <div class="day-card"><h4>Día 1</h4><p>Fideo seco con recaudo de jitomate. Rollitos de pollo con verduras: Pechuga rellena con palitos de zanahoria y calabacita. Agua de fruta natural sin endulzar.</p></div>
+      <div class="day-card"><h4>Día 2</h4><p>Picadillo con verduras: Carne molida con puré de jitomate, zanahoria, chícharo, brócoli y calabacita, acompañado de arroz blanco. Agua de fruta natural sin endulzar.</p></div>
+      <div class="day-card"><h4>Día 3</h4><p>Calabacitas rellenas: Calabacitas partidas por mitad con queso panela, bañadas en salsa de tomate y acompañadas de frijoles de la olla. Agua de fruta natural sin endulzar.</p></div>
+      <div class="day-card"><h4>Día 4</h4><p>Ensalada de atún con pasta: Atún de lata con pasta de codito cocida, verduras al gusto y mayonesa. Agua de fruta natural sin endulzar.</p></div>
+      <div class="day-card"><h4>Día 5</h4><p>Tinga de pollo: Pollo desmenuzado con puré de jitomate, cebolla y chipotle. Acompañamiento: Papa cocida y verduras al vapor. Agua de fruta sin endulzar.</p></div>
+      <div class="day-card"><h4>Día 6</h4><p>Caldo tlalpeño con garbanzo: Caldo de pollo con calabacita, zanahoria, chayote, garbanzo cocido y recaudo de jitomate. Arroz blanco y aguacate. Agua de fruta natural.</p></div>
+      <div class="day-card"><h4>Día 7</h4><p>Espagueti con carne molida: Espagueti con carne molida y salsa de tomate. Ensalada verde: Lechuga, pepino y zanahoria. Agua de fruta natural sin endulzar.</p></div>
+      <div class="day-card"><h4>Día 8</h4><p>Ceviche de soya: Soya texturizada cocida con jitomate, cebolla, pepino, zanahoria rallada y limón. Acompañamiento: Tostadas de maíz y aguacate. Agua de fruta natural.</p></div>
+      <div class="day-card"><h4>Día 9</h4><p>Carne con nopales y salsa roja: Carne de res o puerco con nopales cocidos y salsa roja. Arroz blanco o rojo. Agua de fruta natural sin endulzar.</p></div>
+      <div class="day-card"><h4>Día 10</h4><p>Enjitomatadas de pollo: Tortilla de maíz con pollo desmenuzado y salsa de jitomate. Acompañamiento: Verduras cocidas. Agua de fruta natural sin endulzar.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== CENAS ======== -->
+<div class="page" id="page-cenas">
+  <div class="content-header">
+    <button class="back-btn" onclick="showPage('nutricion')">← Nutrición</button>
+    <h1>🌙 Cenas</h1>
+  </div>
+  <div class="content-body">
+    <p class="content-lead">10 opciones de cenas en casa — ligeras, nutritivas y perfectas para terminar el día de manera saludable.</p>
+    <div class="days-grid">
+      <div class="day-card"><h4>Día 1</h4><p>Quesadillas con pico de gallo: Tortilla de maíz con queso panela, acompañada de jitomate, cebolla, chile y guacamole.</p></div>
+      <div class="day-card"><h4>Día 2</h4><p>Cubitos de queso y chayote: Queso panela con chayote cocido y crema.</p></div>
+      <div class="day-card"><h4>Día 3</h4><p>Pan tostado con aguacate y queso: Pan de caja integral con rebanadas de aguacate y queso fresco. Ensalada de jícama y zanahoria.</p></div>
+      <div class="day-card"><h4>Día 4</h4><p>Taquito de huevo con frijoles: Tortilla de maíz con huevo y frijoles de la olla. Acompañamiento: Ejotes cocidos.</p></div>
+      <div class="day-card"><h4>Día 5</h4><p>Ensalada de lentejas: Lentejas cocidas con jitomate, cebolla, pepino, zanahoria rallada y limón. Tostadas de maíz y aguacate.</p></div>
+      <div class="day-card"><h4>Día 6</h4><p>Molletes: Bolillo sin migajón con frijoles de la olla y queso fresco. Pico de gallo: Jitomate, cebolla y chile.</p></div>
+      <div class="day-card"><h4>Día 7</h4><p>Queso panela asado con salsa roja: Rebanadas de queso panela con salsa roja. Verduras cocidas y tostadas de maíz.</p></div>
+      <div class="day-card"><h4>Día 8</h4><p>Sopa de pasta con verduras y pollo: Pasta con pollo desmenuzado, calabacita, zanahoria y brócoli en recaudo de jitomate.</p></div>
+      <div class="day-card"><h4>Día 9</h4><p>Calabacitas con queso y elote: Calabacitas en cubitos con queso panela o fresco, granos de elote cocido y jitomate.</p></div>
+      <div class="day-card"><h4>Día 10</h4><p>Calabacitas con queso y elote: Calabacitas en cubitos con queso panela o fresco, granos de elote cocido y jitomate. Variación con chile poblano.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== SALUD FÍSICA ======== -->
+<div class="page" id="page-salud">
+  <div class="content-header">
+    <button class="back-btn" onclick="showPage('inicio')">← Inicio</button>
+    <h1>💪 Salud Física</h1>
+  </div>
+  <div class="content-body">
+    <div class="content-img-placeholder">🏃</div>
+    <p class="content-lead">El ejercicio diario tiene numerosos beneficios, tanto físicos como emocionales. Realizar al menos 30 minutos de actividad moderada, cinco días a la semana, puede tener un impacto positivo en varias áreas de nuestra vida.</p>
+
+    <div class="content-section-title">Beneficios del ejercicio</div>
+    <ul class="bullet-list">
+      <li><strong>Beneficios físicos:</strong> El ejercicio regular mejora la salud cardiovascular, fortalece los músculos y huesos y ayuda a mantener un peso saludable. Disminuye el riesgo de enfermedades crónicas como la diabetes tipo 2 y mejora la calidad del sueño.</li>
+      <li><strong>Beneficios emocionales y mentales:</strong> El ejercicio actúa como poderoso remedio contra el estrés, la ansiedad y la depresión. La actividad física desencadena la liberación de endorfinas, las hormonas de la felicidad.</li>
+      <li><strong>Mejor manejo de las emociones:</strong> El ejercicio ayuda a gestionar mejor las emociones y a enfrentar los desafíos diarios. La actividad física despeja la mente y reduce la sobrecarga emocional.</li>
+    </ul>
+
+    <div class="content-section-title">Rutinas para hacer en casa</div>
+    <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:1.5rem;">No necesitas equipo ni gimnasio. Estas rutinas las puedes hacer en cualquier espacio de tu hogar.</p>
+
+    <div class="exercise-grid">
+      <div class="exercise-card">
+        <span class="exercise-icon">🔥</span>
+        <h4>Rutina de cardio HIIT</h4>
+        <div class="exercise-meta"><span class="exercise-tag">20 min</span><span class="exercise-tag">Intermedio</span></div>
+        <p>Entrenamiento de alta intensidad por intervalos. Quema calorías y mejora la resistencia cardiovascular.</p>
+        <ul class="steps-list">
+          <li><span class="step-num">1</span>Saltar en el lugar: 30 seg intenso / 15 seg descanso × 4.</li>
+          <li><span class="step-num">2</span>Burpees: 10 repeticiones × 3 series.</li>
+          <li><span class="step-num">3</span>Sentadillas con salto: 15 rep × 3 series.</li>
+          <li><span class="step-num">4</span>Escalador (mountain climbers): 30 seg × 4 series.</li>
+        </ul>
+      </div>
+      <div class="exercise-card">
+        <span class="exercise-icon">💪</span>
+        <h4>Fuerza sin equipo</h4>
+        <div class="exercise-meta"><span class="exercise-tag">30 min</span><span class="exercise-tag">Todos los niveles</span></div>
+        <p>Trabaja todos los grupos musculares usando solo el peso de tu cuerpo. Ideal para principiantes y avanzados.</p>
+        <ul class="steps-list">
+          <li><span class="step-num">1</span>Lagartijas (push-ups): 3 series de 10–15 rep.</li>
+          <li><span class="step-num">2</span>Sentadillas clásicas: 3 series de 20 rep.</li>
+          <li><span class="step-num">3</span>Zancadas o lunges: 3 series de 12 rep por pierna.</li>
+          <li><span class="step-num">4</span>Plancha abdominal: 3 series de 30–45 seg.</li>
+        </ul>
+      </div>
+      <div class="exercise-card">
+        <span class="exercise-icon">🧘</span>
+        <h4>Yoga para principiantes</h4>
+        <div class="exercise-meta"><span class="exercise-tag">25 min</span><span class="exercise-tag">Principiante</span></div>
+        <p>Mejora la flexibilidad, reduce el estrés y fortalece el core. Solo necesitas una colchoneta o tapete.</p>
+        <ul class="steps-list">
+          <li><span class="step-num">1</span>Postura del gato-vaca: 10 ciclos de respiración.</li>
+          <li><span class="step-num">2</span>Perro mirando hacia abajo: mantén 5 respiraciones × 3.</li>
+          <li><span class="step-num">3</span>Guerrero I y II: 5 respiraciones cada lado.</li>
+          <li><span class="step-num">4</span>Postura del niño (balasana): descanso final 2 min.</li>
+        </ul>
+      </div>
+      <div class="exercise-card">
+        <span class="exercise-icon">🚶</span>
+        <h4>Caminata activa con pasos</h4>
+        <div class="exercise-meta"><span class="exercise-tag">30 min</span><span class="exercise-tag">Principiante</span></div>
+        <p>La caminata regular es uno de los ejercicios más efectivos y accesibles para todas las edades.</p>
+        <ul class="steps-list">
+          <li><span class="step-num">1</span>Meta diaria: 8,000–10,000 pasos al día.</li>
+          <li><span class="step-num">2</span>Camina a paso ligero durante 30 min continuos.</li>
+          <li><span class="step-num">3</span>Alterna 1 min rápido / 2 min normal para mayor beneficio.</li>
+          <li><span class="step-num">4</span>Usa las escaleras, estaciona lejos o bájate antes del destino.</li>
+        </ul>
+      </div>
+      <div class="exercise-card">
+        <span class="exercise-icon">🏋️</span>
+        <h4>Rutina de abdomen</h4>
+        <div class="exercise-meta"><span class="exercise-tag">15 min</span><span class="exercise-tag">Todos los niveles</span></div>
+        <p>Fortalece el core, mejora la postura y reduce el dolor de espalda. Sin necesidad de equipo.</p>
+        <ul class="steps-list">
+          <li><span class="step-num">1</span>Crunches clásicos: 3 series de 20 rep.</li>
+          <li><span class="step-num">2</span>Bicicleta abdominal: 3 series de 15 rep por lado.</li>
+          <li><span class="step-num">3</span>Elevación de piernas: 3 series de 12 rep.</li>
+          <li><span class="step-num">4</span>Plancha lateral: 30 seg cada lado × 3.</li>
+        </ul>
+      </div>
+      <div class="exercise-card">
+        <span class="exercise-icon">🌅</span>
+        <h4>Estiramiento matutino</h4>
+        <div class="exercise-meta"><span class="exercise-tag">10 min</span><span class="exercise-tag">Principiante</span></div>
+        <p>Activa el cuerpo al despertar, mejora la circulación y prepara los músculos para el día.</p>
+        <ul class="steps-list">
+          <li><span class="step-num">1</span>Estira los brazos arriba con respiración profunda: 5 rep.</li>
+          <li><span class="step-num">2</span>Gira suavemente el cuello de lado a lado: 10 rep.</li>
+          <li><span class="step-num">3</span>Dobla hacia adelante tocando los pies: mantén 20 seg.</li>
+          <li><span class="step-num">4</span>Estira las caderas en posición de mariposa: 30 seg.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="content-section-title">Recomendaciones generales</div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <span class="tip-icon">📅</span>
+        <h4>Constancia ante todo</h4>
+        <p>Es mejor 20 minutos diarios que 2 horas una vez por semana. La regularidad produce resultados duraderos.</p>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🍌</span>
+        <h4>Alimentación pre y post ejercicio</h4>
+        <p>Come un snack ligero (fruta, nueces) antes de ejercitarte. Después, consume proteínas para ayudar a la recuperación muscular.</p>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">💧</span>
+        <h4>Hidratación</h4>
+        <p>Bebe agua antes, durante y después del ejercicio. La deshidratación reduce el rendimiento y puede causar calambres.</p>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">😴</span>
+        <h4>Descanso y recuperación</h4>
+        <p>Los músculos se fortalecen durante el descanso. Incluye al menos 1–2 días de recuperación activa por semana.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== COMUNIDAD ======== -->
+<div class="page" id="page-comunidad">
+  <div class="content-header">
+    <button class="back-btn" onclick="showPage('inicio')">← Inicio</button>
+    <h1>🤝 Comunidad</h1>
+  </div>
+  <div class="content-body">
+    <div class="content-img-placeholder">🌎</div>
+    <p class="content-lead">Ayudar a otros no solo beneficia a quienes reciben el apoyo, sino que también tiene un impacto positivo y significativo en la persona que brinda la ayuda. Participar en actos de servicio y voluntariado puede generar una serie de beneficios emocionales y físicos.</p>
+
+    <div class="content-section-title">Beneficios de ayudar a la comunidad</div>
+    <ul class="bullet-list">
+      <li><strong>Incremento de la felicidad y reducción de la depresión:</strong> Ayudar a los demás puede desencadenar la liberación de endorfinas en el cerebro, generando una sensación de bienestar conocida como "subidón del ayudante".</li>
+      <li><strong>Sentido de propósito y conexión social:</strong> Participar en actividades de voluntariado proporciona un sentido de propósito y pertenencia. Contribuir a una causa mayor reduce los sentimientos de soledad y aislamiento.</li>
+      <li><strong>Mejora de la salud mental y física:</strong> Las personas que dedican tiempo a cuidar a otros suelen vivir más tiempo y experimentar menores niveles de estrés, lo que contribuye a un mayor bienestar mental.</li>
+      <li><strong>Desarrollo de habilidades y empatía:</strong> Brindar apoyo emocional a otros puede mejorar las habilidades de regulación emocional propias, aumentando tu estado de ánimo y felicidad.</li>
+    </ul>
+
+    <div class="content-section-title">Comunidad MAQCEN</div>
+    <p style="margin-bottom:1rem;font-size:0.95rem;line-height:1.8;">Estas son las organizaciones a las que MAQCEN apoya de manera directa por medio de patrocinios:</p>
+    <div class="org-grid">
+      <div class="org-card" onclick="showPage('bifam')">
+        <div class="org-badge">Patrocinio directo</div>
+        <h3>BIFAM</h3>
+        <p>Institución de Asistencia Privada que forma en valores, capacidades y habilidades a través del centro de ayuda familiar y del comedor infantil.</p>
+      </div>
+      <div class="org-card" onclick="showPage('forsa')">
+        <div class="org-badge">Patrocinio directo</div>
+        <h3>FORSA</h3>
+        <p>Organización dedicada a la formación del clero mexicano para acompañar a los fieles en momentos difíciles.</p>
+      </div>
+      <div class="org-card" onclick="showPage('rotary')">
+        <div class="org-badge">Patrocinio directo</div>
+        <h3>Rotary Campestre Aguascalientes</h3>
+        <p>Brinda servicio a los demás, promueve la integridad y fomenta la buena voluntad y la paz entre las naciones.</p>
+      </div>
+    </div>
+
+    <p class="indirect-label">Apoyadas por nuestros directivos</p>
+    <div class="org-grid">
+      <div class="org-card" onclick="showPage('autag')">
+        <div class="org-badge">Apoyo indirecto</div>
+        <h3>AUTAG</h3>
+        <p>Asociación dedicada a visibilizar el trastorno del autismo y fomentar la detección temprana del diagnóstico en Aguascalientes.</p>
+      </div>
+      <div class="org-card" onclick="showPage('orfanatorio')">
+        <div class="org-badge">Apoyo indirecto</div>
+        <h3>Orfanatorio Casimira Arteaga</h3>
+        <p>Contribuye al empoderamiento y atención de mujeres víctimas de la violencia con enfoque de derechos y género.</p>
+      </div>
+      <div class="org-card" onclick="showPage('vifac')">
+        <div class="org-badge">Apoyo indirecto</div>
+        <h3>VIFAC</h3>
+        <p>Organización sin fines de lucro que brinda atención integral a mujeres embarazadas en estado de vulnerabilidad.</p>
+      </div>
+      <div class="org-card" onclick="showPage('casahogar')">
+        <div class="org-badge">Apoyo indirecto</div>
+        <h3>Casa Hogar Avelar Orozco A.C</h3>
+        <p>Brinda atención integral a mujeres embarazadas en situación de vulnerabilidad, con hospedaje y apoyo psicológico.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ORG PAGES -->
+<div class="page" id="page-bifam">
+  <div class="content-header">
+    <button class="back-btn" onclick="showPage('comunidad')">← Comunidad</button>
+    <h1>BIFAM</h1>
+  </div>
+  <div class="content-body">
+    <div class="content-img-placeholder" style="height:160px;font-size:3rem;">🌽</div>
+    <div class="org-detail-section"><h4>Misión</h4><p>Institución de Asistencia Privada / Institución de Beneficencia Privada que forma en valores, capacidades y habilidades a través del centro de ayuda familiar y del comedor infantil, favoreciendo el desarrollo integral de las familias mexicanas.</p></div>
+    <hr class="divider">
+    <div class="org-detail-section"><h4>Visión</h4><p>Ser una institución líder y de vanguardia, con programas replicables, cuyos beneficiarios sean agentes de cambio en sus familias y su comunidad.</p></div>
+    <div class="objetivo-box"><h4>Objetivo de MAQCEN</h4><p>Como Empresa Socialmente Responsable, estamos convencidos de que con la educación de los niños y jóvenes lograremos mejorar y hacer crecer nuestro país. Apoyamos en eventos y concursos para mantener la operación del Comedor y Centro de Ayuda Familiar.</p></div>
+  </div>
+</div>
+
+<div class="page" id="page-forsa">
+  <div class="content-header">
+    <button class="back-btn" onclick="showPage('comunidad')">← Comunidad</button>
+    <h1>FORSA</h1>
+  </div>
+  <div class="content-body">
+    <div class="content-img-placeholder" style="height:160px;font-size:3rem;">⛪</div>
+    <div class="org-detail-section"><h4>Misión</h4><p>Juntos lograremos que el clero mexicano esté mejor formado y cuente con las condiciones adecuadas para acompañar a los fieles en estos momentos difíciles.</p></div>
+    <hr class="divider">
+    <div class="org-detail-section"><h4>Visión</h4><p>¡Pocas obras pueden ser más fecundas que la formación de sacerdotes santos!</p></div>
+    <div class="objetivo-box"><h4>Objetivo de MAQCEN</h4><p>Participamos en eventos con la finalidad de recaudar fondos para sacerdotes diocesanos, de manera que continúen formándose y así apoyar a la sociedad en el fortalecimiento del civismo y la moral, sin importar la religión.</p></div>
+  </div>
+</div>
+
+<div class="page" id="page-rotary">
+  <div class="content-header">
+    <button class="back-btn" onclick="showPage('comunidad')">← Comunidad</button>
+    <h1>Rotary Campestre Aguascalientes</h1>
+  </div>
+  <div class="content-body">
+    <div class="content-img-placeholder" style="height:160px;font-size:3rem;">🔄</div>
+    <div class="org-detail-section"><h4>Misión</h4><p>Nuestra misión es brindar servicio a los demás, promover la integridad y fomentar la comprensión, la buena voluntad y la paz entre las naciones, a través de las actividades de compañerismo de nuestros líderes empresariales, profesionales y cívicos.</p></div>
+    <hr class="divider">
+    <div class="org-detail-section"><h4>Visión</h4><p>Juntos contemplamos un mundo en el que las personas se unen y toman acción para generar un cambio perdurable en nosotros mismos, en nuestras comunidades y en el mundo entero.</p></div>
+    <div class="objetivo-box"><h4>Objetivo de MAQCEN</h4><p>Recaudar fondos para el programa de implante de marcapasos.</p></div>
+  </div>
+</div>
+
+<div class="page" id="page-autag">
+  <div class="content-header">
+    <button class="back-btn" onclick="showPage('comunidad')">← Comunidad</button>
+    <h1>AUTAG</h1>
+  </div>
+  <div class="content-body">
+    <div class="content-img-placeholder" style="height:160px;font-size:3rem;">🧩</div>
+    <div class="org-detail-section"><h4>Misión</h4><p>En nuestra asociación estamos dedicados a visibilizar el trastorno y a brindar una visión certera sobre el autismo. Sabemos que es urgente ofrecer un abordaje adecuado, así como fomentar la detección temprana del diagnóstico, ya que de esta manera se mejora el pronóstico y la calidad de vida.</p></div>
+    <hr class="divider">
+    <div class="org-detail-section"><h4>Visión</h4><p>Ofrecer programas terapéuticos innovadores y de calidad que se ajusten a las necesidades de las personas con autismo y sus familias.</p></div>
+  </div>
+</div>
+
+<div class="page" id="page-orfanatorio">
+  <div class="content-header">
+    <button class="back-btn" onclick="showPage('comunidad')">← Comunidad</button>
+    <h1>Orfanatorio Casimira Arteaga</h1>
+  </div>
+  <div class="content-body">
+    <div class="content-img-placeholder" style="height:160px;font-size:3rem;">🏠</div>
+    <div class="org-detail-section"><h4>Misión</h4><p>Contribuir al empoderamiento y a la atención de mujeres víctimas de la violencia mediante un Programa de Desarrollo Humano con enfoque de derechos y de género. Además, nos esforzamos por fortalecer el Modelo de Atención y Prevención para enfrentar y abatir la violencia intrafamiliar, social y de género.</p></div>
+    <hr class="divider">
+    <div class="org-detail-section"><h4>Visión</h4><p>Brindar un espacio adecuado para que las niñas y jóvenes puedan jugar y desarrollarse de manera saludable.</p></div>
+  </div>
+</div>
+
+<div class="page" id="page-vifac">
+  <div class="content-header">
+    <button class="back-btn" onclick="showPage('comunidad')">← Comunidad</button>
+    <h1>VIFAC — Celebramos la Vida</h1>
+  </div>
+  <div class="content-body">
+    <div class="content-img-placeholder" style="height:160px;font-size:3rem;">🌸</div>
+    <div class="org-detail-section"><h4>Misión</h4><p>Organización sin fines de lucro que brinda atención integral a mujeres embarazadas en estado de vulnerabilidad. Su misión es ayudar a dichas mujeres a través de capacitación laboral y brindando atención médica, psicológica e incluso alojamiento a quienes así lo necesiten. Esto se hace para prepararlas frente a la sociedad como futuras madres.</p></div>
+    <hr class="divider">
+    <div class="org-detail-section"><h4>Visión</h4><p>Su objetivo es empoderar a las mujeres y brindarles una oportunidad al traer una nueva vida al mundo.</p></div>
+  </div>
+</div>
+
+<div class="page" id="page-casahogar">
+  <div class="content-header">
+    <button class="back-btn" onclick="showPage('comunidad')">← Comunidad</button>
+    <h1>Casa Hogar Avelar Orozco A.C</h1>
+  </div>
+  <div class="content-body">
+    <div class="content-img-placeholder" style="height:160px;font-size:3rem;">🏡</div>
+    <div class="org-detail-section"><h4>Misión</h4><p>Brindar atención integral a mujeres embarazadas en situación de vulnerabilidad. Su objetivo es apoyarlas mediante capacitación laboral, atención médica, apoyo psicológico y hospedaje cuando lo necesiten. Además, busca fortalecer los vínculos familiares y preparar a las madres para enfrentar a la sociedad como futuras cuidadoras.</p></div>
+    <hr class="divider">
+    <div class="org-detail-section"><h4>Visión</h4><p>Se esfuerzan por ser una ventana de oportunidad para madres y bebés, ofreciendo un espacio seguro y formativo para quienes lo necesiten.</p></div>
+  </div>
+</div>
+
+<!-- ======== TÉRMINOS ======== -->
+<div class="page" id="page-terminos">
+  <div class="content-header">
+    <button class="back-btn" onclick="showPage('inicio')">← Inicio</button>
+    <h1>📋 Términos y Condiciones</h1>
+  </div>
+  <div class="content-body">
+    <div class="terms-section"><h4>1. MAQCEN</h4><p>Entiéndase MAQCEN como MAQCEN S.A. de C.V., así como sus subsidiarias, sucursales, filiales, empresas hermanas y del grupo.</p></div>
+    <div class="terms-section"><h4>2. Aceptación de los Términos</h4><p>Al acceder y utilizar esta aplicación, usted acepta cumplir y quedar sujeto a los presentes términos y condiciones de uso, los cuales, junto con nuestra Política de Privacidad, rigen la relación entre MAQCEN y usted en relación con esta aplicación.</p></div>
+    <div class="terms-section"><h4>3. Propiedad de Contenidos</h4><p>Todos los contenidos disponibles en esta aplicación, incluidos textos, gráficos, fotografías, videos, diseño gráfico, programas de ordenador, así como los signos distintivos (marcas, nombres comerciales, lemas comerciales), son propiedad exclusiva de MAQCEN y están protegidos por las leyes de propiedad intelectual vigentes.</p></div>
+    <div class="terms-section"><h4>4. Uso Restringido</h4><p>El uso de esta aplicación está limitado a los colaboradores actuales de la empresa MAQCEN y únicamente para fines personales y no comerciales. Queda prohibida la reproducción, transformación, distribución, comunicación pública, extracción y/o reutilización de cualquier contenido sin la autorización expresa y por escrito de MAQCEN.</p></div>
+    <div class="terms-section"><h4>5. Descargo de Responsabilidad</h4><p>MAQCEN no se hace responsable por daños directos, indirectos, incidentales, consecuenciales o especiales que pudieran derivarse del uso o la imposibilidad de uso de la aplicación o de sus contenidos. El uso de esta aplicación se realiza bajo la entera responsabilidad del usuario.</p></div>
+    <div class="terms-section"><h4>6. Requisito de Edad</h4><p>Para utilizar esta aplicación, el usuario debe tener 18 años o más. Al aceptar los presentes términos y condiciones, usted declara y garantiza que cumple con este requisito de edad.</p></div>
+    <div class="terms-section"><h4>7. Propiedad Intelectual</h4><p>Los derechos de propiedad intelectual sobre los contenidos de esta aplicación, incluidos textos, gráficos, fotografías, videos, diseño gráfico, programas de ordenador subayacentes y códigos fuente, son de exclusiva titularidad de MAQCEN.</p></div>
+    <div class="terms-section"><h4>8. Modificaciones de los Términos</h4><p>MAQCEN se reserva el derecho de modificar los presentes términos y condiciones en cualquier momento. Es responsabilidad del usuario revisar periódicamente estos términos para mantenerse informado de cualquier cambio.</p></div>
+    <div class="terms-section"><h4>9. Licencia de Uso</h4><p>Bajo ningún concepto se entenderá que el acceso a la aplicación y/o la aceptación de los presentes términos genera algún tipo de licencia o cesión de derechos a favor del usuario.</p></div>
+    <div class="terms-section"><h4>10. Ley Aplicable y Jurisdicción</h4><p>Los presentes términos y condiciones se regirán e interpretarán de conformidad con las leyes vigentes en México. Cualquier disputa será sometida a la jurisdicción exclusiva de los tribunales competentes en Aguascalientes, Aguascalientes, México.</p></div>
+    <div class="terms-section"><h4>11. Contacto</h4><p>Si tiene alguna pregunta o inquietud sobre los presentes términos y condiciones, puede ponerse en contacto con nosotros a través del correo electrónico: <strong>maqcen@maqcen.com</strong></p></div>
+    <p style="text-align:center;font-size:0.9rem;color:var(--text-muted);margin-top:1.5rem;">Al utilizar esta aplicación, usted acepta integramente los presentes Términos y Condiciones.</p>
+    <button class="terms-accept" onclick="showPage('inicio')">Aceptar y continuar</button>
+  </div>
+</div>
+
+<footer>
+  <strong>SOY MAQCEN</strong><br>
+  MAQCEN S.A. de C.V. — Aguascalientes, México<br>
+  <span style="color:#888;">maqcen@maqcen.com · Todos los derechos reservados © 2024</span>
+</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + id);
+  if (target) { target.classList.add('active'); window.scrollTo(0,0); }
+  document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+  const nb = document.getElementById('nav-' + id);
+  if (nb) nb.classList.add('active');
+  const navLinks = document.getElementById('navLinks');
+  navLinks.classList.remove('open');
+}
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+</script>
+</body>
+</html>
